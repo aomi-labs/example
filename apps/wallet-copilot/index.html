@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Wallet copilot · Aomi</title>
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <header>
+      <strong
+        ><svg
+          width="26"
+          height="26"
+          viewBox="0 0 26 26"
+          fill="none"
+          aria-hidden="true"
+        >
+          <path
+            d="M12 3a10 10 0 1 0 11 11"
+            stroke="currentColor"
+            stroke-width="4"
+          />
+          <circle cx="19" cy="7" r="5" fill="currentColor" /></svg
+        >Aomi</strong
+      >
+      <small>● &nbsp; Public / Guest</small>
+    </header>
+    <main>
+      <h1>Wallet copilot</h1>
+      <p>Preview a transaction before you sign. This demo can’t spend funds.</p>
+      <div class="workspace">
+        <form>
+          <fieldset>
+            <legend>Choose an input</legend>
+            <label
+              ><input type="radio" name="mode" value="code" checked />Code
+              mode</label
+            >
+            <label><input type="radio" name="mode" value="chat" />Chat</label>
+          </fieldset>
+          <label
+            >Sender · Base
+            <input
+              name="sender"
+              value="0x0000000000000000000000000000000000000001"
+              required
+              pattern="0x[a-fA-F0-9]{40}"
+              title="Enter an EVM address"
+            />
+          </label>
+          <section id="code">
+            <label
+              >To
+              <input
+                name="to"
+                value="0x000000000000000000000000000000000000dEaD"
+                required
+                pattern="0x[a-fA-F0-9]{40}"
+                title="Enter an EVM address"
+              />
+            </label>
+            <label
+              >Amount · wei
+              <input
+                name="wei"
+                value="0"
+                required
+                pattern="[0-9]+"
+                inputmode="numeric"
+                title="Enter a whole number of wei"
+              />
+            </label>
+          </section>
+          <section id="chat" hidden>
+            <label
+              >Ask Aomi
+              <textarea name="prompt" rows="6" required>
+Simulate sending 0 ETH on Base to 0x000000000000000000000000000000000000dEaD. Show the preview only.</textarea
+              >
+            </label>
+            <p>
+              Follow up in the same conversation. Reload to start a new thread.
+            </p>
+          </section>
+          <button>Simulate on Base</button>
+        </form>
+        <section class="review">
+          <h2>Build review</h2>
+          <div id="output" aria-live="polite">
+            <div class="empty">
+              <svg
+                width="132"
+                height="96"
+                viewBox="0 0 132 96"
+                fill="none"
+                stroke="currentColor"
+                aria-hidden="true"
+              >
+                <path d="M10 60 66 32 122 60 66 88Z" fill="#cee7de" />
+                <path d="M10 48 66 20 122 48 66 76Z" fill="#eefaf4" />
+                <path d="M10 36 66 8 122 36 66 64Z" fill="#b3f4cb" />
+                <path d="m52 36 10 5 18-10" stroke-width="3" />
+              </svg>
+              <strong>Ready to simulate</strong>
+              <p>Review effects, fees and available actions here.</p>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+    <script type="module" src="./main.ts"></script>
+  </body>
+</html>
