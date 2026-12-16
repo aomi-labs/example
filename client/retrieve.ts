@@ -3,6 +3,11 @@ import { viemSigner } from "@aomi-labs/client/viem";
 import { createWalletClient, custom, isHex } from "viem";
 import { privateKeyToAccount } from "viem/accounts";
 
+const pay = process.argv[2] === "--pay";
+const { PAYER_KEY, NETWORK, ASSET, PAY_TO } = process.env;
+if (pay && (!isHex(PAYER_KEY) || !NETWORK || !ASSET || !PAY_TO))
+  throw new Error("Set PAYER_KEY, NETWORK, ASSET and PAY_TO");
+
 const aomi = new Aomi();
 const result = await aomi.tx(
   { chain: 8453, to: "0x000000000000000000000000000000000000dEaD", value: "0" },
@@ -13,11 +18,8 @@ const result = await aomi.tx(
 const build = result.singleBuild();
 console.log(build.chain, build.price);
 
-if (process.argv[2] === "--pay") {
+if (pay && isHex(PAYER_KEY) && NETWORK && ASSET && PAY_TO) {
   // Pin independently verified terms. Never accept arbitrary server terms.
-  const { PAYER_KEY, NETWORK, ASSET, PAY_TO } = process.env;
-  if (!isHex(PAYER_KEY) || !NETWORK || !ASSET || !PAY_TO)
-    throw new Error("Set PAYER_KEY, NETWORK, ASSET and PAY_TO");
   const account = privateKeyToAccount(PAYER_KEY);
   const evm = viemSigner(
     createWalletClient({

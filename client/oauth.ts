@@ -1,9 +1,11 @@
 import { Aomi, oauth } from "@aomi-labs/client";
 import { fileGrants } from "@aomi-labs/client/node";
 
+export const baseUrl = process.env.AOMI_BASE_URL ?? "https://staging.aomi.chat";
+
 export function signedIn() {
   return new Aomi({
-    baseUrl: "https://staging.aomi.chat",
+    baseUrl,
     auth: oauth({
       clientName: "Aomi examples",
       store: fileGrants(".local/staging-grants.json"),

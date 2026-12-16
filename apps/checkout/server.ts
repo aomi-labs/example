@@ -7,6 +7,10 @@ import { order, paid, quote } from "./order.ts";
 
 const env = process.env;
 const live = env.CHECKOUT_LIVE === "yes";
+if (live && (!env.AOMI_PROJECT_KEY || !env.CUSTOMER || !env.MERCHANT))
+  throw new Error(
+    "Set AOMI_PROJECT_KEY, CUSTOMER and MERCHANT for CHECKOUT_LIVE=yes",
+  );
 const invoice = live
   ? order(env.CUSTOMER!, env.MERCHANT!)
   : order(
@@ -16,7 +20,7 @@ const invoice = live
 const offer = live
   ? await quote(
       new Aomi({
-        baseUrl: "https://staging.aomi.chat",
+        baseUrl: env.AOMI_BASE_URL ?? "https://staging.aomi.chat",
         auth: projectKey(env.AOMI_PROJECT_KEY!),
       }),
       invoice,
