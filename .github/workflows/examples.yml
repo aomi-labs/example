@@ -1,0 +1,40 @@
+name: Examples
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+  schedule:
+    - cron: "31 7 * * 2"
+
+permissions:
+  contents: read
+
+jobs:
+  examples:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Install the pinned client
+        run: |
+          if npm view @aomi-labs/client@5.0.0 version; then
+            pnpm install --no-frozen-lockfile
+          else
+            bash scripts/install-source.sh
+          fi
+      - run: pnpm exec prettier --check .
+      - run: pnpm check
+      - run: pnpm build
+      - name: Check public APIs without credentials or signing
+        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+        run: pnpm smoke
+      - name: Simulate the testnet checkout on staging
+        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+        run: pnpm staging

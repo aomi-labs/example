@@ -1,0 +1,20 @@
+package:
+  name: savings-vault
+  display_name: Savings Vault
+  description: Check withdrawal limits and preview a USDC withdrawal on Base.
+  version: 1.0.0
+  engine: ^2.0
+  chains: [base]
+  skills:
+    - id: withdrawal
+      path: skills/withdrawal.md
+      description: Check liquidity or simulate a withdrawal from Steakhouse Prime USDC.
+contracts:
+  vault:
+    addresses: { base: "0xBEEFE94c8aD530842bfE7d8B397938fFc1cb83b2" }
+    abi: abi/vault.json
+calls:
+  vault:
+    functions:
+      withdraw: { receiver: $wallet, owner: $wallet }
+    titles: { withdraw: "Withdraw USDC to your wallet" }

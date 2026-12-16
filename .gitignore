@@ -4,3 +4,7 @@ dist/
 .pnpm-store/
 *.log
 .DS_Store
+
+.env.*
+!.env.example
+.local/

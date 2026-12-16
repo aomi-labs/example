@@ -1,0 +1,102 @@
+<!doctype html>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Aomi · Ticket checkout</title>
+<style>
+  body {
+    margin: 12vh auto;
+    max-width: 32rem;
+    padding: 1.5rem;
+    font: 1rem/1.6 system-ui;
+    color: #17362d;
+    background: #f2f6ef;
+    overflow-wrap: anywhere;
+  }
+  h1 {
+    font-size: 3rem;
+    line-height: 1.1;
+    letter-spacing: -0.05em;
+  }
+  button {
+    padding: 0.8rem 1.4rem;
+    border: 0;
+    border-radius: 2rem;
+    background: #17362d;
+    color: white;
+    font: inherit;
+    cursor: pointer;
+  }
+  button:disabled {
+    opacity: 0.5;
+    cursor: default;
+  }
+</style>
+<strong>OPEN STUDIO · BASE SEPOLIA</strong>
+<h1>One day pass<br />1 USDC</h1>
+<p>From <code id="customer"></code><br />To <code id="merchant"></code></p>
+<p id="terms"></p>
+<button disabled>Retrieve and open wallet</button>
+<p role="status"></p>
+<script type="module">
+  const { sender, recipient, fee, digest, tx, warnings } = await fetch(
+    "/order",
+  ).then((r) => r.json());
+  document.querySelector("#customer").textContent = sender;
+  document.querySelector("#merchant").textContent = recipient;
+  document.querySelector("#terms").textContent = digest
+    ? `Opening the wallet charges the merchant ${fee} USDC in project credits. You pay the ticket and gas only if you sign.`
+    : "Offline preview. No project charge or wallet request.";
+  for (const warning of warnings ?? []) {
+    const note = document.createElement("p");
+    note.textContent = warning;
+    document.querySelector("#terms").after(note);
+  }
+  const button = document.querySelector("button");
+  const status = document.querySelector("[role=status]");
+  async function post(path, headers = {}) {
+    const response = await fetch(path, {
+      method: "POST",
+      headers: { "X-Quote": digest, ...headers },
+    });
+    if (!response.ok) throw new Error(await response.text());
+    return response;
+  }
+  button.disabled = !digest;
+  button.onclick = async () => {
+    button.disabled = true;
+    try {
+      const wallet = window.ethereum;
+      if (!wallet) throw new Error("Install a browser wallet.");
+      const [from] = await wallet.request({ method: "eth_requestAccounts" });
+      const chainId = await wallet.request({ method: "eth_chainId" });
+      if (
+        Number(chainId) !== tx.chain ||
+        from.toLowerCase() !== sender.toLowerCase()
+      )
+        throw new Error(
+          "Select the customer account on Base Sepolia and reload.",
+        );
+      const payment = await (await post("/retrieve")).json();
+      if (
+        payment.chain_id !== tx.chain ||
+        payment.from.toLowerCase() !== from.toLowerCase() ||
+        payment.to.toLowerCase() !== tx.to.toLowerCase() ||
+        payment.data !== tx.data ||
+        payment.value !== "0"
+      )
+        throw new Error("The transaction changed. Stop here.");
+      const hash = await wallet.request({
+        method: "eth_sendTransaction",
+        params: [
+          { from, chainId, to: payment.to, data: payment.data, value: "0x0" },
+        ],
+      });
+      status.textContent = `Confirming ${hash}…`;
+      status.textContent = await (
+        await post("/verify", { "X-Hash": hash })
+      ).text();
+    } catch (error) {
+      status.textContent = error.message;
+    }
+  };
+</script>

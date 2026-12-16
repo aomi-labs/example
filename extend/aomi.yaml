@@ -1,0 +1,12 @@
+project:
+  publisher: example
+packages: [packages/savings-vault]
+agents:
+  - name: saver
+    display_name: Saver
+    voice: agents/saver.md
+    packages: [example/savings-vault]
+    model_cost: builder # The publisher funds guest inference.
+    audience: public
+    allowed_origins: ["http://localhost:5173"]
+    wallet_rules: { default: ask }

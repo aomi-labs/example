@@ -1,29 +1,43 @@
 {
-  "name": "aomi-client-example",
-  "version": "1.0.0",
-  "description": "Momentum/trend-following trading bot demo using @aomi-labs/client",
+  "name": "aomi-example",
+  "private": true,
+  "license": "MIT",
   "type": "module",
-  "scripts": {
-    "link": "node scripts/link-client.mjs",
-    "unlink": "node scripts/link-client.mjs --unlink && pnpm install",
-    "format": "prettier --write .",
-    "format:check": "prettier --check .",
-    "start": "tsx src/index.ts",
-    "dev": "tsx watch src/index.ts"
+  "engines": {
+    "node": ">=22.18"
   },
-  "keywords": [],
-  "author": "",
-  "license": "ISC",
   "packageManager": "pnpm@10.30.3",
+  "scripts": {
+    "discover": "tsx client/discover.ts",
+    "read": "tsx client/read.ts",
+    "code": "tsx client/run.ts",
+    "mcp": "tsx mcp/run.ts",
+    "chat": "tsx client/chat.ts",
+    "simulate": "tsx client/simulate.ts",
+    "recover": "tsx client/recover.ts",
+    "retrieve": "tsx client/retrieve.ts",
+    "account": "tsx client/account.ts",
+    "thread": "tsx client/thread.ts",
+    "wallet": "vite apps/wallet-copilot",
+    "checkout": "tsx apps/checkout/server.ts",
+    "treasury": "tsx apps/treasury-manager/index.ts",
+    "check": "tsc --noEmit && pnpm test",
+    "test": "tsx --test tests/*.test.ts",
+    "build": "vite build apps/wallet-copilot",
+    "smoke": "pnpm code && bash http/run.sh && pnpm mcp && pnpm discover && pnpm read && pnpm simulate && pnpm recover && pnpm retrieve",
+    "staging": "tsx tests/staging.ts",
+    "format": "prettier --write ."
+  },
   "dependencies": {
-    "@aomi-labs/client": "^0.1.6",
-    "dotenv": "^17.3.1",
-    "viem": "^2.47.5"
+    "@aomi-labs/client": "5.0.0",
+    "@modelcontextprotocol/sdk": "1.32.2",
+    "viem": "2.58.13"
   },
   "devDependencies": {
-    "@types/node": "^25.5.0",
-    "prettier": "^3.8.1",
-    "tsx": "^4.21.0",
-    "typescript": "^5.9.3"
+    "@types/node": "24.19.5",
+    "prettier": "3.8.1",
+    "tsx": "4.21.0",
+    "typescript": "5.9.3",
+    "vite": "7.3.8"
   }
 }
