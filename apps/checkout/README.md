@@ -14,6 +14,8 @@ CHECKOUT_LIVE=yes pnpm checkout
 2. Review the addresses and fee. **Retrieve and open wallet** charges the project up to 0.05 USDC in credits, even if the customer declines to sign. The key stays on the server.
 3. [The browser](index.html) checks the returned transaction against the order before requesting a signature. The merchant checks the confirmed USDC transfer on-chain independently of the Aomi purchase receipt.
 
+If confirmation times out, **Retry verification** checks the same hash without opening the wallet or paying again. Reloading the same tab also resumes verification when session storage is available. Keep the server running.
+
 This local demo allows one retrieval per process. If interrupted, check the wallet and project history before starting another order. A production service should authenticate buyers, persist orders and Build IDs, and enforce unique settlement hashes.
 
 Run `pnpm exec tsx --test tests/checkout.test.ts` to exercise the SDK with offline responses, including an over-budget quote and tampered calldata.

@@ -8,4 +8,10 @@ const result = await aomi.tx(
   },
 );
 const build = result.singleBuild();
-console.log(build.effects, build.price, build.policy, build.actions);
+console.log(
+  build.effects,
+  build.price,
+  build.policy,
+  build.warnings,
+  build.actions,
+);

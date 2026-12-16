@@ -18,4 +18,4 @@ const preview = await thread.run({
 evm_simulate steps=$tx.steps`,
 });
 for (const build of preview.builds)
-  console.log(build.id, build.sender, build.actions);
+  console.log(build.id, build.sender, build.warnings, build.actions);

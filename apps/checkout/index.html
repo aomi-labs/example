@@ -38,7 +38,7 @@
 <button disabled>Retrieve and open wallet</button>
 <p role="status"></p>
 <script type="module">
-  const { sender, recipient, fee, digest, tx, warnings } = await fetch(
+  const { id, sender, recipient, fee, digest, tx, warnings } = await fetch(
     "/order",
   ).then((r) => r.json());
   document.querySelector("#customer").textContent = sender;
@@ -61,6 +61,23 @@
     if (!response.ok) throw new Error(await response.text());
     return response;
   }
+  const key = "payment:" + id;
+  async function verify(hash) {
+    button.disabled = true;
+    button.textContent = "Verifying…";
+    status.textContent = hash;
+    try {
+      const result = await post("/verify", { "X-Hash": hash });
+      status.textContent = hash + " · " + (await result.text());
+      button.textContent = "Confirmed";
+    } catch (error) {
+      status.textContent = hash + " · " + error.message;
+      button.textContent = "Retry verification";
+      button.onclick = () => verify(hash);
+      button.disabled = false;
+    }
+  }
+
   button.disabled = !digest;
   button.onclick = async () => {
     button.disabled = true;
@@ -91,12 +108,20 @@
           { from, chainId, to: payment.to, data: payment.data, value: "0x0" },
         ],
       });
-      status.textContent = `Confirming ${hash}…`;
-      status.textContent = await (
-        await post("/verify", { "X-Hash": hash })
-      ).text();
+      try {
+        sessionStorage.setItem(key, hash);
+      } catch {
+        // Storage can be disabled. Keep the retry available in this tab.
+      }
+      await verify(hash);
     } catch (error) {
       status.textContent = error.message;
     }
   };
+  try {
+    const pending = sessionStorage.getItem(key);
+    if (digest && pending) await verify(pending);
+  } catch {
+    // No session storage available.
+  }
 </script>
