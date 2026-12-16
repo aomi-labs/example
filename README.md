@@ -4,7 +4,7 @@ Use Aomi from [TypeScript](client/run.ts), [HTTP](http/run.sh) or [MCP](mcp/run.
 
 ## First run
 
-Use Node.js 22.18+ and pnpm 10. Run commands from the repository root. Until npm serves the pinned client, replace `pnpm install` with `bash scripts/install-source.sh` to build it from the merged commit.
+Use Node.js 22.18+ and pnpm 10. Run commands from the repository root.
 
 ```sh
 pnpm install
@@ -41,7 +41,7 @@ Chat and code return zero or more Builds. Use `singleBuild()` when you expect ex
 
 The public examples need no key. Guest chat may use model quota. Signing in does not waive a priced Build's fee. Network gas is separate.
 
-- **Device OAuth** saves staging grants under `.local/`. To list wallets with an existing staging REST token, set `AOMI_ACCOUNT_TOKEN` for `pnpm account`. An MCP token belongs to the MCP connection.
+- **Device OAuth** saves grants under `.local/`. Staging is the default for signed-in examples; set `AOMI_BASE_URL` to target another origin (such as `https://aomi.chat`). To list wallets with an existing REST token, set `AOMI_ACCOUNT_TOKEN` for `pnpm account`. An MCP token belongs to the MCP connection.
 - **Project keys** stay on the checkout server. They can fund retrieval for an external sender. Only the customer's wallet signs.
 - **x402** requires a separate opt-in. `pnpm retrieve --pay` can spend up to 0.05 USDC on a new Build. Supply a dedicated payer key in `PAYER_KEY` and independently verified payment terms in `NETWORK` (CAIP-2), `ASSET` and `PAY_TO`. This signs a payment authorization and retrieves unsigned transactions. It never broadcasts the transfer.
 

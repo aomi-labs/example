@@ -22,13 +22,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 24
-      - name: Install the pinned client
-        run: |
-          if npm view @aomi-labs/client@5.0.0 version; then
-            pnpm install --no-frozen-lockfile
-          else
-            bash scripts/install-source.sh
-          fi
+      - run: pnpm install --no-frozen-lockfile
       - run: pnpm exec prettier --check .
       - run: pnpm check
       - run: pnpm build
