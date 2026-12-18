@@ -29,7 +29,7 @@
     "format": "prettier --write ."
   },
   "dependencies": {
-    "@aomi-labs/client": "5.0.2",
+    "@aomi-labs/client": "5.0.5",
     "@modelcontextprotocol/sdk": "1.32.2",
     "viem": "2.58.13"
   },
