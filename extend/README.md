@@ -6,7 +6,7 @@ The [project](aomi.yaml) gives Saver a reusable [Savings Vault package](packages
 
 ## Check locally
 
-From `extend/` with the Aomi CLI 3.2+ installed (`pnpm add -g @aomi-labs/cli@next`), run these offline checks. No builder key is needed.
+From `extend/` with the Aomi CLI 3.2+ installed (`pnpm add -g @aomi-labs/cli`), run these offline checks. No builder key is needed.
 
 ```sh
 aomi build doctor
